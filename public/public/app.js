@@ -1,4 +1,5 @@
-const API_URL = 'https://api-bencana-ri.SUBDOMAIN_ANDA.workers.dev/api/bencana';
+const API_URL = 'https://pemantau-seluruh-bencana-indonesia.oroopoindonesia.workers.dev/api/bencana';
+
 
 const COLORS = {
   gempa: '#dc2626',
