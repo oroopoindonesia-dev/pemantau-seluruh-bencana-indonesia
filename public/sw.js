@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'bencana-static-v2';
-const API_CACHE = 'bencana-api-v2';
+const STATIC_CACHE = 'bencana-static-v3';
+const API_CACHE = 'bencana-api-v3';
 const STATIC_ASSETS = ['/', '/index.html', '/style.css', '/app.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
