@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantau Bencana Indonesia</title>
+  <meta name="theme-color" content="#991b1b" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23991b1b'/%3E%3Cpath d='M256 108c-66 0-118 52-118 118 0 88 118 188 118 188s118-100 118-188c0-66-52-118-118-118z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icon.svg" alt="Logo Pantau Bencana RI" class="logo" />
+      <div>
+        <h1>Pantau Bencana RI</h1>
+        <p id="status-bar">Memuat data...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-refresh" type="button">Refresh</button>
+      <button id="btn-install" type="button" hidden>Install PWA</button>
+    </div>
+  </header>
+
+  <nav id="filters" class="filters" aria-label="Filter kategori bencana">
+    <button class="chip active" data-cat="all">Semua</button>
+    <button class="chip" data-cat="gempa">Gempa</button>
+    <button class="chip" data-cat="flood">Banjir</button>
+    <button class="chip" data-cat="wind">Angin</button>
+    <button class="chip" data-cat="fire">Kebakaran</button>
+    <button class="chip" data-cat="haze">Asap</button>
+    <button class="chip" data-cat="volcano">Gunung Api</button>
+  </nav>
+
+  <main class="layout">
+    <div id="map"></div>
+    <aside class="panel">
+      <div class="legend">
+        <span><i style="background:#dc2626"></i>Gempa</span>
+        <span><i style="background:#2563eb"></i>Banjir</span>
+        <span><i style="background:#0891b2"></i>Angin</span>
+        <span><i style="background:#ea580c"></i>Kebakaran</span>
+        <span><i style="background:#6b7280"></i>Asap</span>
+        <span><i style="background:#7f1d1d"></i>Gunung Api</span>
+      </div>
+      <h2>Daftar Kejadian (<span id="count">0</span>)</h2>
+      <ul id="event-list" class="event-list"></ul>
+    </aside>
+  </main>
+
+  <footer class="attribution">
+    Sumber data: <strong>BMKG</strong> (gempa) &amp; <strong>PetaBencana.id</strong> (laporan multi-bencana) · Peta: OpenStreetMap
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
